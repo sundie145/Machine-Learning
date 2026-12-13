@@ -103,3 +103,7 @@ ML-02/
 
 ## 10. ข้อจำกัดและสรุป
 ทดลอง Clustering บนข้อมูล ECG ทั้ง 3 รูปแบบสำเร็จ โดยใช้ subset สำหรับชุดขนาดใหญ่เพื่อให้ทดลองได้เร็วและตรวจสอบผลซ้ำได้ **ไม่ได้ใช้ข้อมูล MIT-BIH/PTBDB ทั้งหมด** และไม่ได้ใช้ `mitbih_test.csv` ในการทดลองครั้งนี้ การแปลผลต้องพิจารณาทั้งตัวชี้วัดภายในกลุ่มและ ARI เทียบ Label จริง
+
+### แหล่งอ้างอิงและไฟล์ประกอบ
+- [ECG Heartbeat Categorization Dataset](https://www.kaggle.com/datasets/shayanfazeli/heartbeat)
+- [ECG of Cardiac Ailments Dataset](https://www.kaggle.com/datasets/akki2703/ecg-of-cardiac-ailments-dataset)
