@@ -242,6 +242,6 @@ ML-02/
 - [ตาราง Fine-tuning สัญญาณดิบ](results/raw_tuning.csv)
 - [ตาราง Fine-tuning ชุด stress](results/stress_tuning.csv)
 - [ตัวอย่างโครงงานอาจารย์](https://github.com/aproot-en/Machine-Learning/tree/main/ML-02-Clustering)
-- [https://www.kaggle.com/datasets/samnikolas/eeg-dataset]([https://github.com/aproot-en/Machine-Learning/tree/main/ML-02-Clustering](https://www.kaggle.com/datasets/samnikolas/eeg-dataset))
-- [https://www.kaggle.com/datasets/freshersstaff/eeg-emotion-and-stress-recognition-dataset]([https://github.com/aproot-en/Machine-Learning/tree/main/ML-02-Clustering](https://www.kaggle.com/datasets/freshersstaff/eeg-emotion-and-stress-recognition-dataset))
+- [EEG Dataset](https://www.kaggle.com/datasets/samnikolas/eeg-dataset)
+- [EEG Emotion & Stress Recognition Dataset](https://www.kaggle.com/datasets/freshersstaff/eeg-emotion-and-stress-recognition-dataset)
 
