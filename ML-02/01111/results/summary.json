@@ -1,0 +1,33 @@
+{
+  "raw_EEG": {
+    "dataset": "features_raw.csv",
+    "rows": 8064,
+    "channels": 32,
+    "missing_values_before_imputation": 0,
+    "best_k_by_sample_silhouette": 3,
+    "silhouette_sample": 0.5349,
+    "pca_2d_explained_variance": 0.8178,
+    "cluster_sizes": {
+      "0": 320,
+      "1": 7464,
+      "2": 280
+    }
+  },
+  "stress_comparison": {
+    "dataset": "eeg_dataset.csv",
+    "rows": 2000,
+    "features": [
+      "eeg_mean",
+      "eeg_std",
+      "eeg_max",
+      "eeg_min"
+    ],
+    "k": 3,
+    "stress_ARI": -0.0,
+    "cluster_sizes": {
+      "0": 499,
+      "1": 661,
+      "2": 840
+    }
+  }
+}
