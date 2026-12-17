@@ -1,7 +1,6 @@
-<img width="4032" height="148" alt="image" src="https://github.com/user-attachments/assets/8d89d026-e70b-4848-baa3-ae87349ee30a" /><img width="4032" height="148" alt="image" src="https://github.com/user-attachments/assets/6dfae5db-1341-42ff-ae2a-19761ff1e140" /># ข้อ 1: EEG Clustering ด้วย K-Means
+# ข้อ 1: EEG Clustering ด้วย K-Means
 
-> ใบงาน ML-02 | ใช้ Dataset ของนักศึกษาเอง | Python / VS Code
-
+> ใบงาน ML-02 
 ## 1. วัตถุประสงค์
 ศึกษาการจัดกลุ่มข้อมูลคลื่นไฟฟ้าสมอง (EEG) แบบ Unsupervised Learning เปรียบเทียบ **k=2 และ k=3** โดยแสดง PCA Visualization แบบ **4 ช่องในภาพเดียว** เพื่อให้เห็นความแตกต่างบนพิกัดเดียวกัน และศึกษา Fine-tuning ของ Scaler และจำนวน Cluster
 
