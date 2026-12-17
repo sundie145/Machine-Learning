@@ -1,0 +1,1 @@
+วาง eeg_dataset.csv และ features_raw.csv ที่นี่ แล้วรัน python main.py
