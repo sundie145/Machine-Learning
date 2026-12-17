@@ -1,4 +1,4 @@
-# ข้อ 1: EEG Clustering ด้วย K-Means
+<img width="4032" height="148" alt="image" src="https://github.com/user-attachments/assets/8d89d026-e70b-4848-baa3-ae87349ee30a" /><img width="4032" height="148" alt="image" src="https://github.com/user-attachments/assets/6dfae5db-1341-42ff-ae2a-19761ff1e140" /># ข้อ 1: EEG Clustering ด้วย K-Means
 
 > ใบงาน ML-02 | ใช้ Dataset ของนักศึกษาเอง | Python / VS Code
 
@@ -11,8 +11,7 @@
 
 | Setting | Value |
 |:---|:---|
-| Dataset | `eeg_dataset.csv` (EEG summary/stress) และ `features_raw.csv` (Raw EEG) จากข้อมูลที่ได้รับ |
-| Records | EEG summary **2,000 แถว**; Raw EEG **8,064 แถว** |
+| Dataset | [eeg_dataset.csv](https://www.kaggle.com/datasets/freshersstaff/eeg-emotion-and-stress-recognition-dataset?resource=download) (EEG summary/stress) และ [features_raw.csv](https://www.kaggle.com/datasets/samnikolas/eeg-dataset?resource=download) (Raw EEG) || Records | EEG summary **2,000 แถว**; Raw EEG **8,064 แถว** |
 | EEG Channels | Raw EEG **32 ช่องสัญญาณ** หลังตัดคอลัมน์ว่าง |
 | Segments | Raw EEG แบ่งเป็น **63 windows** แบบไม่ซ้อนกัน (`8,064 ÷ 128`) |
 | Segment length | **128 แถวข้อมูลต่อ window**; ไม่ระบุระยะเวลาเป็นวินาทีเพราะไม่มี Sampling Rate ยืนยัน |
