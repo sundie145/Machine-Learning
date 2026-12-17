@@ -123,8 +123,6 @@ python main.py
 
 ### แหล่งอ้างอิงและไฟล์ประกอบ
 - [โค้ดโปรแกรม](main.py)
-- [ตาราง Fine-tuning สัญญาณดิบ](results/raw_tuning.csv)
-- [ตาราง Fine-tuning ชุด stress](results/stress_tuning.csv)
 - [ตัวอย่างโครงงานอาจารย์](https://github.com/aproot-en/Machine-Learning/tree/main/ML-02-Clustering)
 - [EEG Dataset](https://www.kaggle.com/datasets/samnikolas/eeg-dataset)
 - [EEG Emotion & Stress Recognition Dataset](https://www.kaggle.com/datasets/freshersstaff/eeg-emotion-and-stress-recognition-dataset)
