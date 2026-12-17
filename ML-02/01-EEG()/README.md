@@ -59,6 +59,15 @@
 
 การเลือกโมเดลควรพิจารณา Silhouette ร่วมกับ Davies-Bouldin และความเหมาะสมของการใช้งาน ไม่สรุปว่าคะแนน ARI ใกล้ศูนย์หมายถึงจำแนกระดับ stress ได้แม่นยำ
 
+## Tech Stack
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?style=for-the-badge&logo=scipy&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge&logo=python&logoColor=white)
+
 ## 7. วิธีรันใน VS Code
 1. วาง `features_raw.csv` และ `eeg_dataset.csv` ในโฟลเดอร์ `data/`
 2. เปิด Terminal ที่ `01-EEG` แล้วรัน:
