@@ -117,3 +117,15 @@ python main.py
 **อภิปราย:** Raw EEG มี Silhouette สูงกว่าชุด Stress ภายใต้ Feature Engineering และการตั้งค่าที่ทดลอง แต่ไม่ได้แปลว่าข้อมูลสองชุดมีคุณภาพเท่ากันหรือใช้แทนกันได้ เนื่องจากหน่วยตัวอย่างและ Feature ต่างกัน ส่วน ARI ของชุด Stress ใกล้ศูนย์ แสดงว่าการจัดกลุ่มไม่สอดคล้องกับป้ายกำกับ stress อย่างชัดเจน
 
 **การอ่านภาพ:** ภาพ PCA 4 ช่องใช้ StandardScaler เหมือนกันเพื่อเทียบ k=2 และ k=3 อย่างยุติธรรม ไม่ใช่การแสดง Best Scaler ของแต่ละ Dataset ตามตารางข้างบน
+
+
+**สรุป:** สามารถทดลอง K-Means Clustering กับ EEG ทั้งสองชุดและเปรียบเทียบ Scaler กับจำนวนกลุ่มได้จริง พร้อมกราฟ Multi-panel และตารางผลการทดลอง แต่การตีความกลุ่มต้องอาศัยข้อมูลและป้ายกำกับที่เหมาะสมเพิ่มเติม K-Means จัดกลุ่มสัญญาณ EEG ออกเป็นสามสถานะหลักของสมอง ได้แก่ สมองปกติ สมองช่วงระหว่างชัก และสมองที่กำลังชัก เมื่อใช้ค่า k = 2 จะสามารถแยกสัญญาณที่ชักและไม่ชักได้ด้วยความบริสุทธิ์ 94.4% อย่างไรก็ตาม การแยกสัญญาณ EEG ที่คล้ายคลึงกันนั้นทำได้ยาก การสกัดคุณลักษณะที่ดีขึ้นและการปรับพารามิเตอร์อาจช่วยปรับปรุงผลลัพธ์ได้
+
+### แหล่งอ้างอิงและไฟล์ประกอบ
+- [โค้ดโปรแกรม](main.py)
+- [ตาราง Fine-tuning สัญญาณดิบ](results/raw_tuning.csv)
+- [ตาราง Fine-tuning ชุด stress](results/stress_tuning.csv)
+- [ตัวอย่างโครงงานอาจารย์](https://github.com/aproot-en/Machine-Learning/tree/main/ML-02-Clustering)
+- [EEG Dataset](https://www.kaggle.com/datasets/samnikolas/eeg-dataset)
+- [EEG Emotion & Stress Recognition Dataset](https://www.kaggle.com/datasets/freshersstaff/eeg-emotion-and-stress-recognition-dataset)
+
