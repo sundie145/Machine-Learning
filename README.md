@@ -1,19 +1,74 @@
+# ML-03 Classification | EEG Stress (Decision Tree)
 
-# Machine-Learning
+## วัตถุประสงค์
+จำแนกระดับ `stress` (0, 1, 2) จากคุณลักษณะสัญญาณ EEG ด้วย Decision Tree ตามใบงานข้อ 1 เท่านั้น
 
-## 📚 Course Contents
+## Dataset
+- `data_/eeg_dataset.csv`: 2,000 แถว, 12 คอลัมน์ มีป้ายกำกับ `stress` ใช้ฝึกและทดสอบโมเดล
+- `data_/features_raw.csv`: 8,064 แถว, 32 ช่อง EEG (ตัดคอลัมน์ว่าง `Unnamed: 32` ออก) ใช้สำรวจสัญญาณเท่านั้น เนื่องจากไม่มี label และไม่มีคีย์เชื่อมกับไฟล์แรก
+- **Features ที่ใช้ฝึก:** `eeg_mean`, `eeg_std`, `eeg_max`, `eeg_min`
+- **Target:** `stress` ระดับ 0, 1, 2 (ยังไม่ทราบความหมายเชิงคลินิกของแต่ละระดับ)
+- ไม่ใช้ `valence`, `arousal` เป็น features เพราะเป็นป้ายกำกับด้านอื่น อาจทำให้การประเมินคลาดเคลื่อน
 
-รายการใบงานวิชา Machine Learning
+## ขั้นตอนการทำงาน / Flowchart
+```text
+Start
+  ↓
+Load labeled EEG dataset + raw EEG channels
+  ↓
+EDA: summary + class distribution + channel means
+  ↓
+Select EEG features and stress label
+  ↓
+Stratified split: train 80% / test 20% (random_state=42)
+  ↓
+Impute missing values from training set
+  ↓
+Train baseline Decision Tree
+  ↓
+GridSearchCV (5-fold) on training set
+  ↓
+Evaluate baseline and tuned model on held-out test set
+  ↓
+Save metrics, confusion matrices, feature importance, models
+  ↓
+End
+```
 
-- [✅] ML-01: Introduction
-- [✅] ML-02: Clustering
-- [ ] ML-03: Classification
-- [ ] ML-04: K-Nearest Neighbor
-- [ ] ML-05: Support Vector Machine
-- [ ] ML-06: Neural Network
-- [ ] ML-07: Convolutional Neural Network
-- [ ] ML-08: Deep Convolutional Neural Network
-- [ ] ML-09: Object Detection I
-- [ ] ML-10: Object Detection II
-- [ ] ML-11: Applications I
-- [ ] ML-12: Applications II
+## Project structure
+```text
+ML-03-Classification-EEG/
+├── run_proj.py
+├── load_data.py
+├── plot_data.py
+├── preprocess.py
+├── decision_tree.py
+├── fine_tune.py
+├── dt_test.py
+├── requirements.txt
+├── data_/
+│   ├── eeg_dataset.csv
+│   └── features_raw.csv
+├── model/
+├── result_csv/
+└── result_plot/
+```
+
+## วิธีรัน (VS Code / Windows PowerShell)
+เปิด Terminal ในโฟลเดอร์นี้:
+```powershell
+py -m pip install -r requirements.txt
+py run_proj.py
+```
+หรือรันทีละขั้นตามชื่อไฟล์ (ขั้นที่ต้องใช้ไฟล์ก่อนหน้าจะสร้างข้อมูล train/test ใหม่โดยอัตโนมัติ)
+
+## Evaluation
+เปรียบเทียบ baseline กับ tuned โดย Accuracy, Precision, Recall, F1-score (macro) และ Confusion Matrix ผลจริงถูกบันทึกใน `result_csv/06_model_comparison.csv` หลังรันโปรแกรม ไม่ใช้คะแนนของอาจารย์แทนผล EEG
+
+## วิเคราะห์ผลและข้อจำกัด
+การจำแนกระดับความเครียดจากค่า EEG สรุปเพียง 4 ตัวแปรอาจทำได้จำกัด ต้องพิจารณา F1-score ของแต่ละคลาสและ confusion matrix เพิ่มเติม ค่า `subject_id` ในไฟล์มีการใช้ซ้ำ และไม่ยืนยันว่าแถวของบุคคลเดียวกันมีความสัมพันธ์อย่างไร ดังนั้น random split อาจประเมินความสามารถกับบุคคลใหม่สูงเกินจริง ควรทดลอง GroupShuffleSplit ตาม subject_id เมื่อมีการยืนยันข้อมูลผู้เข้าร่วมที่ถูกต้อง ทั้งนี้ห้ามตีความผลเป็นการวินิจฉัยทางการแพทย์
+
+## อ้างอิง
+- ใบงาน ML-LAB-03 ข้อ EEG Classification (Decision Tree)
+- ตัวอย่างโครงสร้างโปรเจกต์อาจารย์: https://github.com/aproot-en/Machine-Learning/tree/main/ML-03-Classification
+- Visuals: กราฟสร้างจากข้อมูลจริงด้วย Matplotlib ไม่มีภาพสังเคราะห์

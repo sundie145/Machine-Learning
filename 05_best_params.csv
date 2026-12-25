@@ -1,0 +1,2 @@
+best_cv_accuracy,decisiontreeclassifier__criterion,decisiontreeclassifier__max_depth,decisiontreeclassifier__min_samples_leaf,decisiontreeclassifier__min_samples_split
+0.355,entropy,3,1,10
