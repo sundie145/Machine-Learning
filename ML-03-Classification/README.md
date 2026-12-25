@@ -70,6 +70,33 @@ Save metrics, confusion matrices, feature importance, models
 End
 ```
 
+### Classification Performance
+
+| Model | Accuracy | Precision | Recall | F1 (macro) | Depth | Leaves |
+|---|---:|---:|---:|---:|---:|---:|
+| Decision Tree, baseline | 0.754 | 0.755 | 0.754 | 0.754 | 35 | 4,648 |
+| Decision Tree, tuned | **0.796** | **0.797** | **0.796** | **0.795** | **15** | **694** |
+
+| Class (tuned) | Precision | Recall | F1 |
+|---|---:|---:|---:|
+| Low | 0.785 | 0.878 | 0.829 |
+| Medium | 0.718 | 0.671 | 0.693 |
+| High | 0.887 | 0.839 | 0.862 |
+
+**Summary:** The tuned Decision Tree reaches 79.6% accuracy, 4.3% higher than the baseline, with a tree that is 7 times smaller. The baseline overfits (train accuracy = 1.000, test = 0.754).
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="result_plot/06_best_confusion_matrix.png" alt="Confusion matrix of the tuned model"></td>
+    <td align="center" width="50%"><img src="result_plot/06_feature_importance.png" alt="Feature importance of the tuned model"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Confusion matrix (tuned)</b><br/>Most errors are between neighbor classes. Low and High are almost never mixed up (42 of 6,834).</td>
+    <td align="center"><b>Feature importance (tuned)</b><br/>Sub_metering_3 (water heater and air conditioner) is the most important feature (0.55), followed by Hour (0.11).</td>
+  </tr>
+</table>
+
+
 ## วิธีรัน (VS Code / Windows PowerShell)
 เปิด Terminal ในโฟลเดอร์นี้:
 ```powershell
