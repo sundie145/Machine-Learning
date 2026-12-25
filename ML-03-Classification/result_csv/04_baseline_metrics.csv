@@ -1,0 +1,2 @@
+model,accuracy,precision_macro,recall_macro,f1_macro
+baseline,0.365,0.36521988860917115,0.36530070812868615,0.36483926521239957
