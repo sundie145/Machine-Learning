@@ -1,14 +1,49 @@
 # ML-03 Classification | EEG Stress (Decision Tree)
 
-## วัตถุประสงค์
-จำแนกระดับ `stress` (0, 1, 2) จากคุณลักษณะสัญญาณ EEG ด้วย Decision Tree ตามใบงานข้อ 1 เท่านั้น
+> ใบงาน ML-03 — จำแนกระดับความเครียด (`stress`) จากคุณลักษณะสัญญาณ EEG ด้วย `DecisionTreeClassifier` (Baseline + GridSearchCV Tuning) 
 
-## Dataset
-- `data_/eeg_dataset.csv`: 2,000 แถว, 12 คอลัมน์ มีป้ายกำกับ `stress` ใช้ฝึกและทดสอบโมเดล
-- `data_/features_raw.csv`: 8,064 แถว, 32 ช่อง EEG (ตัดคอลัมน์ว่าง `Unnamed: 32` ออก) ใช้สำรวจสัญญาณเท่านั้น เนื่องจากไม่มี label และไม่มีคีย์เชื่อมกับไฟล์แรก
-- **Features ที่ใช้ฝึก:** `eeg_mean`, `eeg_std`, `eeg_max`, `eeg_min`
-- **Target:** `stress` ระดับ 0, 1, 2 (ยังไม่ทราบความหมายเชิงคลินิกของแต่ละระดับ)
-- ไม่ใช้ `valence`, `arousal` เป็น features เพราะเป็นป้ายกำกับด้านอื่น อาจทำให้การประเมินคลาดเคลื่อน
+---
+
+## วัตถุประสงค์
+
+จำแนกระดับ `stress` (`0`, `1`, `2`) จากคุณลักษณะสัญญาณ EEG ด้วย Decision Tree ตามใบงานข้อ 1 พร้อมเปรียบเทียบผลระหว่างโมเดลตั้งต้น (Baseline) และโมเดลที่ปรับจูนพารามิเตอร์แล้ว (Tuned) โดยแยกชุดข้อมูลฝึกและทดสอบอย่างชัดเจน
+
+---
+
+## Dataset and Experiment Setup
+
+| Setting | Value |
+| --- | --- |
+| Dataset | EEG Stress Dataset (`data_/eeg_dataset.csv` และ `data_/features_raw.csv`) |
+| Summary dataset | `eeg_dataset.csv` — 2,000 แถว, 12 คอลัมน์, มีป้ายกำกับ `stress` สำหรับฝึกและทดสอบโมเดล |
+| Raw channel file | `features_raw.csv` — 8,064 แถว, 32 ช่อง EEG (ตัดคอลัมน์ว่าง `Unnamed: 32` ออก; ใช้สำรวจสัญญาณ ไม่มี label และไม่มีคีย์เชื่อมกับไฟล์หลัก) |
+| Features | `eeg_mean`, `eeg_std`, `eeg_max`, `eeg_min` |
+| Excluded columns | `valence`, `arousal` (หลีกเลี่ยงการนำป้ายกำกับด้านอื่นมาปะปน) |
+| Target | `stress` ระดับ `0`, `1`, `2` |
+| Train / Test | Stratified split 80 / 20 (`random_state=42`), impute missing values จากชุดฝึก |
+| Algorithm | `DecisionTreeClassifier`, `random_state=42` |
+| Tuning | `GridSearchCV` (5-fold stratified CV) |
+| Metrics | Accuracy, Precision, Recall, F1-score (macro), confusion matrix, feature importance |
+
+---
+
+## Project Structure
+
+```text
+ML-03-Classification/
+├── README.md
+├── requirements.txt
+├── run_proj.py                 # รันขั้นตอนทั้งหมดของโปรเจกต์
+├── load_data.py                # โหลดข้อมูล EEG และสรุปเบื้องต้น
+├── preprocess.py               # ทำความสะอาดข้อมูล เลือก feature และแบ่ง train/test
+├── decision_tree.py            # ฝึกและบันทึกโมเดล Baseline (dt_base.pkl)
+├── fine_tune.py                # ปรับจูนพารามิเตอร์ด้วย GridSearchCV (dt_best.pkl)
+├── plot_data.py                # สร้างกราฟ EDA และการกระจายข้อมูล
+├── dt_test.py                  # ประเมินผล เปรียบเทียบโมเดล และสร้างกราฟสรุป
+├── data_/                      # ไฟล์ข้อมูลต้นฉบับ (.csv)
+├── model/                      # โมเดลที่บันทึกไว้ (.pkl)
+├── result_csv/                 # ตารางเมตริก รายงานผล และผลการจูน (.csv)
+└── result_plot/                # กราฟและภาพประกอบ (.png)
 
 ## ขั้นตอนการทำงาน / Flowchart
 ```text
