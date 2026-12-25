@@ -1,35 +1,40 @@
-# Machine-Learning-Course
+# Machine Learning — Course & Lab Archive
 
-This repository contains all course materials for the **Machine Learning (ML)** course for **Computer Engineering (CPE)** students at **Rajamangala University of Technology Thanyaburi (RMUTT)**. It includes lab exercises, source code, assignments, projects, and additional learning resources. 
+คลังเก็บใบงาน โค้ดทดลอง และโปรเจกต์รายวิชา **Machine Learning** สำหรับนักศึกษาวิศวกรรมคอมพิวเตอร์ (CPE) **มหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี (RMUTT)** จัดโครงสร้างแยกตามบทเรียนเพื่อใช้อ่านทบทวน ตรวจผลลัพธ์ และส่งงานย้อนหลังได้ง่าย
 
 ## Course Description
 
-**Fundamental of machine learning, supervised and unsupervised learning, classification, clustering, decision tree, K-nearest neighbors, artificial neural networks, Bayesian Learning, support vector machine, genetic algorithm**
+**Fundamentals of machine learning, supervised and unsupervised learning, classification, clustering, decision tree, k-nearest neighbors, artificial neural networks, Bayesian learning, support vector machine, genetic algorithm**
 
-The course follows the official course description while extending the content with modern ML techniques, practical applications, and hands-on projects. The updated topics are presented in the **course contents** section. 
+เนื้อหาอิงตามคำอธิบายรายวิชาหลัก พร้อมต่อยอดด้วยเวิร์กโฟลว์การทดลองจริงใน Python การปรับจูนพารามิเตอร์ และการประเมินผลโมเดล โดยอัปเดตหัวข้อและสถานะใบงานไว้ในส่วน **Course Contents** ด้านล่าง
 
 ## Course Contents
 
-- ML-01: Introduction
-- ML-02: Clustering
-- ML-03: Classification
-- ML-04: K-Nearest Neighbor
-- ML-05: Support Vector Machine
-- ML-06: Neural Network
-- ML-07: Convolutional Neural Network
-- ML-08: Deep Convolutional Neural Network
-- ML-09: Object Detection I
-- ML-10: Object Detection II
-- ML-11: Applications I
-- ML-12: Applications II
- 
+- [ ] ML-01: Introduction
+- [x] ML-02: Clustering — [`ML-02-Clustering/`](./ML-02-Clustering/)
+- [x] ML-03: Classification — [`ML-03-Classification/`](./ML-03-Classification/)
+- [ ] ML-04: K-Nearest Neighbor
+- [ ] ML-05: Support Vector Machine
+- [ ] ML-06: Neural Network
+- [ ] ML-07: Convolutional Neural Network
+- [ ] ML-08: Deep Convolutional Neural Network
+- [ ] ML-09: Object Detection I
+- [ ] ML-10: Object Detection II
+- [ ] ML-11: Applications I
+- [ ] ML-12: Applications II
+
 ## Repository Includes
 
-- 💻 Laboratory Exercises
-- 🐍 Python Source Code
-- 📝 Assignments
-- 🚀 Course Projects
-- 📚 Additional Learning Resources
+- 💻 **Laboratory Exercises** — ใบงานและสคริปต์ทดลองแยกตามหัวข้อ
+- 🐍 **Python Source Code** — โค้ดเตรียมข้อมูล ฝึกโมเดล ประเมินผล และพล็อตกราฟ
+- 📝 **Assignments** — สรุปผลการทดลองและไฟล์ตาราง/กราฟประกอบ
+- 🚀 **Course Projects** — โครงงานย่อยและโมเดลที่บันทึกไว้
+- 📚 **Additional Learning Resources** — บันทึกย่อและจุดสังเกตระหว่างทำแล็บ
+
+## Conventions & Notes
+
+- แยกโฟลเดอร์ของแต่ละใบงานให้ชัดเจน ไม่วางไฟล์ทดลองปะปนที่ root ของ repository
+- เก็บ `README.md` ชั้นนอกไว้เป็นสารบัญหลักของทั้งวิชา ส่วนรายละเอียดชุดข้อมูลและกราฟของแต่ละงานให้ไว้ใน `README.md` ของโฟลเดอร์นั้น
 
 ---
 
