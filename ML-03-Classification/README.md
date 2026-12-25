@@ -70,25 +70,6 @@ Save metrics, confusion matrices, feature importance, models
 End
 ```
 
-## Project structure
-```text
-ML-03-Classification-EEG/
-├── run_proj.py
-├── load_data.py
-├── plot_data.py
-├── preprocess.py
-├── decision_tree.py
-├── fine_tune.py
-├── dt_test.py
-├── requirements.txt
-├── data_/
-│   ├── eeg_dataset.csv
-│   └── features_raw.csv
-├── model/
-├── result_csv/
-└── result_plot/
-```
-
 ## วิธีรัน (VS Code / Windows PowerShell)
 เปิด Terminal ในโฟลเดอร์นี้:
 ```powershell
