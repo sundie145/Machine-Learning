@@ -10,11 +10,18 @@
 
 ---
 
+## ความสำคัญของ Classification
+
+การจำแนกประเภทข้อมูล (Classification) เป็นกระบวนการเรียนรู้ของเครื่องที่ใช้ข้อมูลซึ่งมีป้ายกำกับ (Labeled Data) เพื่อสร้างแบบจำลองสำหรับทำนายประเภทของข้อมูลใหม่ สำหรับข้อมูล EEG สามารถนำคุณลักษณะของสัญญาณไฟฟ้าสมองมาวิเคราะห์และจำแนกระดับความเครียด เพื่อศึกษาความสัมพันธ์ระหว่างลักษณะสัญญาณกับสภาวะความเครียด
+
+---
+
 ## Dataset and Experiment Setup
 
 | Setting | Value |
 | --- | --- |
-| Dataset | EEG Stress Dataset ([eeg_dataset.csv](https://www.kaggle.com/datasets/freshersstaff/eeg-emotion-and-stress-recognition-dataset) และ [features_raw.csv](https://www.kaggle.com/datasets/samnikolas/eeg-dataset)) || Summary dataset | `eeg_dataset.csv`: 2,000 แถว, 12 คอลัมน์ มีป้ายกำกับ `stress` สำหรับฝึกและทดสอบโมเดล |
+| Dataset | EEG Stress Dataset ([eeg_dataset.csv](https://www.kaggle.com/datasets/freshersstaff/eeg-emotion-and-stress-recognition-dataset) และ [features_raw.csv](https://www.kaggle.com/datasets/samnikolas/eeg-dataset)) |
+| Summary dataset | `eeg_dataset.csv`: 2,000 แถว, 12 คอลัมน์ มีป้ายกำกับ `stress` สำหรับฝึกและทดสอบโมเดล |
 | Raw channel file | `features_raw.csv`: 8,064 แถว, 32 ช่อง EEG (ตัดคอลัมน์ว่าง `Unnamed: 32` ออก ใช้สำรวจสัญญาณ ไม่มี label และไม่มีคีย์เชื่อมกับไฟล์หลัก) |
 | Features | `eeg_mean`, `eeg_std`, `eeg_max`, `eeg_min` |
 | Excluded columns | `subject_id`, `session_id`, `age`, `gender`, `time_of_day`, `valence`, `arousal` ไม่ได้ใช้ฝึกโมเดล |
@@ -75,6 +82,11 @@ End
 
 ---
 
+## ผลลัพธ์ที่คาดว่าจะได้รับ
+
+คาดว่าจะได้แบบจำลอง Decision Tree ที่สามารถจำแนกข้อมูล EEG ออกเป็น 3 คลาส (Class 0, 1 และ 2) พร้อมผลการประเมินประสิทธิภาพด้วย Accuracy, Precision, Recall, F1-score และ Confusion Matrix เพื่อวิเคราะห์ความสามารถในการจำแนกและข้อจำกัดของแบบจำลอง
+
+
 ## Classification Performance
 
 | Model | Accuracy | Precision | Recall | F1 (macro) | Depth | Leaves |
@@ -133,12 +145,15 @@ End
 
 ## Tech Stack
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
-![pandas](https://img.shields.io/badge/pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
-![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?style=for-the-badge&logo=scipy&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
-![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge&logo=python&logoColor=white)
+| Technology | Description |
+|---|---|
+| Python | ภาษาที่ใช้พัฒนาโปรแกรม |
+| Pandas | โหลดและจัดการข้อมูล EEG |
+| NumPy | คำนวณข้อมูลเชิงตัวเลข |
+| Scikit-learn | สร้าง Decision Tree และ GridSearchCV |
+| Matplotlib | สร้างกราฟแสดงผลการทดลอง |
+| Joblib | บันทึกและโหลดโมเดล |
+| GitHub | จัดเก็บ Source Code และผลการทดลอง |
 
 
 ## วิธีรัน (VS Code / Windows PowerShell)
@@ -159,11 +174,11 @@ py run_proj.py
 ## วิเคราะห์ผลและข้อจำกัด
 
 การจำแนกระดับความเครียดจากค่า EEG ที่สรุปเพียง 4 ตัวแปรอาจทำได้จำกัด ต้องพิจารณา F1-score ของแต่ละคลาสและ Confusion Matrix เพิ่มเติม ค่า `subject_id` ในไฟล์มีการใช้ซ้ำ และยังไม่ยืนยันว่าแถวของบุคคลเดียวกันมีความสัมพันธ์อย่างไร ดังนั้น Random Split อาจประเมินความสามารถกับบุคคลใหม่สูงเกินจริง ควรทดลอง `GroupShuffleSplit` ตาม `subject_id` เมื่อมีการยืนยันข้อมูลผู้เข้าร่วมที่ถูกต้อง 
-ชุดข้อมูลนี้เป็นการจำแนกระดับความเครียดออกเป็น 3 คลาส (Class 0, 1, 2)[3].
-* หากทำนายแบบสุ่มดวง 100% ความน่าจะเป็นที่จะถูกจะอยู่ที่ประมาณ 33.33%. ดังนั้น ค่า Accuracy ที่รันได้ 36.50%
+ชุดข้อมูลนี้เป็นการจำแนกระดับความเครียดออกเป็น 3 คลาส (Class 0, 1, 2).
+* หากทำนายแบบสุ่มดวง 100% จากชุดข้อมูลมีการจำแนกออกเป็น 3 คลาส (Class 0, 1 และ 2) หากสุ่มทำนายแต่ละคลาสด้วยโอกาสเท่ากัน จะมีค่าความแม่นยำคาดหมายประมาณ 33.33% ขณะที่โมเดล Baseline มี Accuracy เท่ากับ 36.50% ซึ่งสูงกว่าการสุ่มแบบดังกล่าวเพียง 3.17 จุดเปอร์เซ็นต์ แสดงว่าโมเดลยังมีประสิทธิภาพในการจำแนกค่อนข้างจำกัด
 * สัญญาณไฟฟ้าสมอง (EEG) มีความซับซ้อนสูงมาก การสรุปข้อมูลเหลือเพียง 4 ค่าสถิติพื้นฐาน (`eeg_mean`, `eeg_std`, `eeg_max`, `eeg_min`) ทำให้โมเดลมีสารสนเทศไม่เพียงพอต่อการแยกแยะความแตกต่างระหว่างคลาสได้อย่างมีประสิทธิภาพ
 
-รหัส `stress` 0, 1, 2 เป็นเพียงป้ายกำกับใน Dataset โดยยังไม่มีคำอธิบายระดับความเครียดเชิงคลินิก และไม่ควรตีความผลเป็นการวินิจฉัยทางการแพทย์
+ในการทดลองนี้ กำหนดตัวแปรเป้าหมายเป็น stress ซึ่งประกอบด้วย 3 คลาส ได้แก่ Class 0, Class 1 และ Class 2 ตามป้ายกำกับที่ปรากฏใน Dataset
 
 ## อ้างอิง
 
